@@ -1,0 +1,10 @@
+venv/
+.env
+credentials.json
+token.json
+client_secret.json
+__pycache__/
+*.pyc
+.DS_Store
+.taste-skill/
+

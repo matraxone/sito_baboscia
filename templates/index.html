@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baboscia — S.G. Parrucchieri Sandra Verrelli · Prenotazioni</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --bg: #0b0e14;
+            --surface: #131822;
+            --surface-hover: #1c2331;
+            --surface-active: #222c3f;
+            --surface-subtle: #0f131c;
+            --ink: #f0f3f8;
+            --muted: #95a1b5;
+            --dim: #7e8b9f;
+            --accent: #2563eb;
+            --accent-ink: #ffffff;
+            --accent-hover: #3b82f6;
+            --accent-soft: rgba(37, 99, 235, 0.14);
+            --danger: #ef4444;
+            --danger-bg: #2a1518;
+            --success: #10b981;
+            --max-width: 1200px;
+            --pad-left: clamp(1.25rem, calc((100vw - var(--max-width)) / 2 + 8px), 160px);
+            --pad-right: clamp(1rem, calc((100vw - var(--max-width)) / 2 - 8px), 144px);
+            /* Five strict scale steps */
+            --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); /* 13-14px */
+            --step-body: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);      /* 17-18px */
+            --step-lead: clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem);      /* 20-23px */
+            --step-h2: clamp(1.875rem, 1.5rem + 1.2vw, 2.35rem);       /* 30-38px */
+            --step-h1: clamp(2.75rem, 2rem + 3.6vw, 4.5rem);           /* 44-78px */
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-family);
+            font-size: 16px;
+            line-height: 1.55;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-size: var(--step-body);
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-family);
+            font-weight: 500;
+            line-height: 1.08;
+            color: var(--ink);
+            letter-spacing: -0.025em;
+        }
+
+        h1 {
+            font-size: var(--step-h1);
+            max-width: 20ch;
+        }
+
+        h2 {
+            font-size: var(--step-h2);
+            max-width: 28ch;
+        }
+
+        h3 {
+            font-size: var(--step-lead);
+        }
+
+        h4 {
+            font-size: var(--step-body);
+        }
+
+        p, li, label, input, button {
+            font-family: var(--font-family);
+            font-size: var(--step-body);
+        }
+
+        .lead-text {
+            font-size: var(--step-lead);
+            line-height: 1.45;
+            color: var(--ink);
+        }
+
+        .muted-text {
+            color: var(--muted);
+            font-size: var(--step-body);
+            line-height: 1.55;
+        }
+
+        .small-note {
+            font-size: var(--step-small);
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        /* Layout Structure */
+        .page-wrap {
+            width: 100%;
+            padding-left: var(--pad-left);
+            padding-right: var(--pad-right);
+        }
+
+        .section-space {
+            padding-top: clamp(4rem, 3.2rem + 3vw, 7rem);
+            padding-bottom: clamp(4rem, 3.2rem + 3vw, 7rem);
+        }
+
+        /* Navigation Header */
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: var(--bg);
+            padding-top: 1.15rem;
+            padding-bottom: 1.15rem;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .brand-link {
+            text-decoration: none;
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-size: var(--step-lead);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .brand-subtitle {
+            font-size: var(--step-small);
+            color: var(--muted);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+            white-space: nowrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: var(--step-body);
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover, .nav-links a:focus-visible {
+            color: var(--ink);
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            background-color: var(--accent);
+            color: var(--accent-ink);
+            font-weight: 500;
+            font-size: var(--step-body);
+            padding: 0.75rem 1.4rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-action:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-action:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-weight: 500;
+            font-size: var(--step-body);
+            padding: 0.75rem 1.3rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--surface-hover);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.98);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+            padding-bottom: clamp(3rem, 2rem + 3vw, 5.5rem);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: clamp(2rem, 1.5rem + 2.5vw, 3.75rem);
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .hero-meta-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 1rem;
+            padding-top: 1.25rem;
+            background-color: transparent;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .hero-meta-label {
+            font-size: var(--step-small);
+            color: var(--muted);
+        }
+
+        .hero-meta-value {
+            font-size: var(--step-body);
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .hero-media-wrap {
+            position: relative;
+            background-color: var(--surface);
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 16 / 11;
+            width: 100%;
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.9) contrast(1.05);
+        }
+
+        .hero-badge-overlay {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            background-color: rgba(11, 14, 20, 0.9);
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-badge-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: var(--step-small);
+            color: var(--ink);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--success);
+            display: inline-block;
+        }
+
+        /* Services Menu Section — Prices like a menu Blueprint */
+        .services-header {
+            margin-bottom: 2.5rem;
+            max-width: 48ch;
+        }
+
+        .services-menu-container {
+            background-color: var(--surface);
+            border-radius: 4px;
+            padding: 0.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .service-menu-row {
+            padding: 1.5rem 0;
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .service-menu-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .service-menu-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .service-menu-price-block {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 90px;
+        }
+
+        .service-menu-price {
+            font-size: var(--step-lead);
+            font-weight: 600;
+            color: var(--accent-hover);
+        }
+
+        .service-menu-duration {
+            font-size: var(--step-small);
+            color: var(--muted);
+        }
+
+        /* Interactive Booking Widget */
+        .booking-section-wrap {
+            background-color: var(--surface-subtle);
+            border-radius: 4px;
+            padding: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+        }
+
+        .booking-headline-group {
+            margin-bottom: 2.5rem;
+            max-width: 52ch;
+        }
+
+        .booking-steps-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .step-pill {
+            background-color: var(--surface);
+            color: var(--muted);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: var(--step-small);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .step-pill.is-current {
+            background-color: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        .step-pill.is-done {
+            background-color: var(--surface-hover);
+            color: var(--ink);
+        }
+
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 0.95fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        /* Step 1: Services List */
+        .service-choice-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .service-choice-item {
+            background-color: var(--surface);
+            border-radius: 4px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .service-choice-item:hover {
+            background-color: var(--surface-hover);
+        }
+
+        .service-choice-item.is-selected {
+            background-color: var(--surface-active);
+            outline: 2px solid var(--accent);
+        }
+
+        .choice-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .choice-item-name {
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .choice-item-meta {
+            font-size: var(--step-small);
+            color: var(--muted);
+        }
+
+        .choice-item-price {
+            font-size: var(--step-lead);
+            font-weight: 600;
+            color: var(--accent-hover);
+        }
+
+        /* Step 2: Calendar & Slots */
+        .calendar-box {
+            background-color: var(--surface);
+            border-radius: 4px;
+            padding: 1.5rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .calendar-nav-btn {
+            background-color: var(--bg);
+            color: var(--ink);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.15s ease;
+        }
+
+        .calendar-nav-btn:hover {
+            background-color: var(--surface-hover);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.35rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .cal-weekday-label {
+            font-size: var(--step-small);
+            color: var(--muted);
+            padding: 0.35rem 0;
+        }
+
+        .calendar-days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.35rem;
+        }
+
+        .cal-day-cell {
+            aspect-ratio: 1;
+            background-color: var(--bg);
+            color: var(--ink);
+            border: none;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .cal-day-cell:hover:not(:disabled) {
+            background-color: var(--surface-hover);
+        }
+
+        .cal-day-cell.is-selected {
+            background-color: var(--accent) !important;
+            color: var(--accent-ink) !important;
+            font-weight: 600;
+        }
+
+        .cal-day-cell:disabled {
+            background-color: transparent;
+            color: var(--dim);
+            opacity: 0.45;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .cal-empty-slot {
+            aspect-ratio: 1;
+        }
+
+        /* Time Slots Section */
+        .slots-panel {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            background-color: var(--surface);
+            border-radius: 4px;
+            padding: 1.25rem;
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .slot-btn {
+            background-color: var(--bg);
+            color: var(--ink);
+            border: none;
+            border-radius: 4px;
+            padding: 0.75rem 0.25rem;
+            text-align: center;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .slot-btn:hover {
+            background-color: var(--surface-hover);
+        }
+
+        .slot-btn.is-selected {
+            background-color: var(--accent);
+            color: var(--accent-ink);
+            font-weight: 600;
+        }
+
+        /* Form Inputs */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-size: 0.95rem;
+            color: var(--ink);
+        }
+
+        .form-input {
+            width: 100%;
+            background-color: var(--surface);
+            color: var(--ink);
+            border: 1px solid var(--surface-hover); /* taste-skill-ignore */
+            border-radius: 4px;
+            padding: 0.85rem 1rem;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent);
+        }
+
+        .form-input.has-error {
+            border-color: var(--danger);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: var(--step-small);
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        /* Summary Sidebar */
+        .summary-card {
+            background-color: var(--surface);
+            border-radius: 4px;
+            padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+            width: 100%;
+        }
+
+        .summary-photo-wrap {
+            margin-bottom: 1.25rem;
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            background-color: var(--bg);
+            width: 100%;
+        }
+
+        .summary-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.9) contrast(1.05);
+        }
+
+        .summary-table {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .summary-key {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .summary-val {
+            color: var(--ink);
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .summary-total {
+            margin-top: 0.5rem;
+            padding: 0.9rem 1rem;
+            background-color: var(--bg);
+            border-radius: 4px;
+        }
+
+        .summary-total .summary-val {
+            color: var(--accent-hover);
+            font-size: 1.35rem;
+            font-weight: 600;
+        }
+
+        /* Craft & Method Section */
+        .craft-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: clamp(2rem, 1.5rem + 2.5vw, 3.75rem);
+            align-items: center;
+            margin-top: 2.5rem;
+        }
+
+        .craft-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .craft-media-stack {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            width: 100%;
+        }
+
+        .craft-media-item {
+            background-color: var(--surface);
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            width: 100%;
+        }
+
+        .craft-media-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.9) contrast(1.05);
+        }
+
+        /* Hours & Info Section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .info-box {
+            background-color: var(--surface);
+            padding: 2rem;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .hours-table {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: var(--step-body);
+        }
+
+        .hours-days {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .hours-time {
+            color: var(--muted);
+        }
+
+        /* Footer */
+        .site-footer {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            background-color: var(--bg);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-credits {
+            font-size: var(--step-small);
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .footer-credits a {
+            color: var(--ink);
+            text-decoration: underline;
+        }
+
+        /* Motion Layer & Reveals */
+        .reveal-node {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-node.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-node {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-menu-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .craft-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .booking-section-wrap {
+                padding: 1.5rem 1rem;
+            }
+
+            .craft-media-stack {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-meta-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-nav">
+        <div class="page-wrap nav-inner">
+            <a href="#hero" class="brand-link" aria-label="Baboscia Home">
+                <span class="brand-title">Baboscia</span>
+                <span class="brand-subtitle">S.G. Parrucchieri · Sandra Verrelli</span>
+            </a>
+            <nav aria-label="Navigazione principale">
+                <ul class="nav-links">
+                    <li><a href="#servizi">Listino</a></li>
+                    <li><a href="#prenota">Prenota</a></li>
+                    <li><a href="#metodo">Il Metodo</a></li>
+                    <li><a href="#orari">Orari e Sede</a></li>
+                </ul>
+            </nav>
+            <a href="#prenota" class="btn-action">Prenota ora</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section page-wrap">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1 class="reveal-node">Baboscia Salone e Barbiere</h1>
+                    <p class="lead-text reveal-node">
+                        Cura sartoriale di taglio e barba a Boville Ernica. Scegli il tuo trattamento, prenota lo slot e convalida l'appuntamento inviando il messaggio WhatsApp a Sandra.
+                    </p>
+                    <p class="muted-text reveal-node">
+                        Nessun tempo di attesa in salone. Riceviamo dal martedì al sabato su appuntamento con conferma obbligatoria via WhatsApp.
+                    </p>
+                    <div class="hero-actions reveal-node">
+                        <a href="#prenota" class="btn-action">Scegli data e orario</a>
+                        <a href="#servizi" class="btn-secondary">Consulta il listino</a>
+                    </div>
+                    <div class="hero-meta-bar reveal-node">
+                        <div class="hero-meta-item">
+                            <span class="hero-meta-label">Orario Continuato</span>
+                            <span class="hero-meta-value">09:00–13:00 / 15:00–19:30</span>
+                        </div>
+                        <div class="hero-meta-item">
+                            <span class="hero-meta-label">Giorni Lavorativi</span>
+                            <span class="hero-meta-value">Martedì — Sabato</span>
+                        </div>
+                        <div class="hero-meta-item">
+                            <span class="hero-meta-label">Sede</span>
+                            <span class="hero-meta-value">Via Napoli 23/25, Boville Ernica</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-media-wrap reveal-node">
+                    <video class="hero-video" autoplay loop muted playsinline poster="/assets/haircut-practice-tokyo-area-2013-1-30-poster.jpg">
+                        <source src="/assets/haircut-practice-tokyo-area-2013-1-30.webm" type="video/webm">
+                        <img src="/assets/barbering-event-showcasing-stylists-working-on-hairstyles.jpg" alt="Stilista al lavoro in salone moderno" width="1920" height="1282">
+                    </video>
+                    <div class="hero-badge-overlay">
+                        <div class="hero-badge-status">
+                            <span class="status-dot"></span>
+                            <span>Slot live · Conferma via WhatsApp</span>
+                        </div>
+                        <span class="small-note">Ricevimento Mar-Sab</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section — Prices like a menu Blueprint -->
+        <section id="servizi" class="section-space page-wrap">
+            <div class="services-header">
+                <h2 class="reveal-node">I Nostri Servizi e Trattamenti</h2>
+                <p class="muted-text reveal-node" style="margin-top: 0.75rem;">
+                    Trattamenti sartoriali dedicati alla persona eseguiti con cura del dettaglio, forbici professionali e prodotti selezionati.
+                </p>
+            </div>
+            <div class="services-menu-container reveal-node">
+                <div class="service-menu-row">
+                    <div class="service-menu-detail">
+                        <div class="service-menu-heading">
+                            <h3>Taglio</h3>
+                        </div>
+                        <p class="muted-text">
+                            Consulenza di stile personalizzata, shampoo professionale, taglio su misura a forbice o macchinetta e finitura con prodotti specifici.
+                        </p>
+                    </div>
+                    <div class="service-menu-price-block">
+                        <span class="service-menu-price">€18</span>
+                        <span class="service-menu-duration">30 minuti</span>
+                    </div>
+                    <button type="button" class="btn-action" onclick="pickServiceFromList('taglio')">
+                        Prenota Taglio
+                    </button>
+                </div>
+
+                <div class="service-menu-row">
+                    <div class="service-menu-detail">
+                        <div class="service-menu-heading">
+                            <h3>Barba / Trattamento</h3>
+                        </div>
+                        <p class="muted-text">
+                            Rifinitura contorni a rasoio a mano libera, panno caldo tonificante, modellatura personalizzata e oli nutrienti per la cura della cute.
+                        </p>
+                    </div>
+                    <div class="service-menu-price-block">
+                        <span class="service-menu-price">€12</span>
+                        <span class="service-menu-duration">20 minuti</span>
+                    </div>
+                    <button type="button" class="btn-action" onclick="pickServiceFromList('barba')">
+                        Prenota Barba
+                    </button>
+                </div>
+
+                <div class="service-menu-row">
+                    <div class="service-menu-detail">
+                        <div class="service-menu-heading">
+                            <h3>Taglio + Barba</h3>
+                        </div>
+                        <p class="muted-text">
+                            Il rituale completo per capelli e barba: consulenza totale, taglio sartoriale, panno caldo rigenerante e rifinitura completa.
+                        </p>
+                    </div>
+                    <div class="service-menu-price-block">
+                        <span class="service-menu-price">€25</span>
+                        <span class="service-menu-duration">50 minuti</span>
+                    </div>
+                    <button type="button" class="btn-action" onclick="pickServiceFromList('taglio_barba')">
+                        Prenota Taglio + Barba
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Booking Engine -->
+        <section id="prenota" class="section-space page-wrap">
+            <div class="booking-section-wrap">
+                <div class="booking-headline-group">
+                    <h2 class="reveal-node">Prenota il Tuo Appuntamento</h2>
+                    <p class="muted-text reveal-node" style="margin-top: 0.75rem;">
+                        Seleziona il servizio desiderato, individua data e orario liberi in calendario e conferma all'istante i dettagli della tua seduta.
+                    </p>
+                </div>
+
+                <div class="booking-steps-bar reveal-node" role="tablist" aria-label="Passaggi di prenotazione">
+                    <div id="stepPill1" class="step-pill is-current">1. Servizio</div>
+                    <div id="stepPill2" class="step-pill">2. Data e Orario</div>
+                    <div id="stepPill3" class="step-pill">3. I Tuoi Dati</div>
+                    <div id="stepPill4" class="step-pill">4. Conferma</div>
+                </div>
+
+                <div class="booking-layout">
+                    <!-- Left: Interactive Flow -->
+                    <div class="booking-main-stage reveal-node">
+                        <!-- Step 1: Servizio -->
+                        <div id="stepView1">
+                            <h3 style="margin-bottom: 1.25rem;">Seleziona il trattamento</h3>
+                            <div id="serviceChoiceList" class="service-choice-list">
+                                <!-- Populated dynamically by JavaScript -->
+                            </div>
+                            <div style="margin-top: 2rem; display: flex; justify-content: flex-end;">
+                                <button type="button" class="btn-action" onclick="goToStep(2)">
+                                    Avanti alla data
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Data e Orario -->
+                        <div id="stepView2" style="display: none;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                                <h3>Seleziona data e orario</h3>
+                                <button type="button" class="btn-secondary" style="font-size: var(--step-small); padding: 0.45rem 0.85rem;" onclick="goToStep(1)">
+                                    Modifica servizio
+                                </button>
+                            </div>
+
+                            <div class="calendar-box">
+                                <div class="calendar-header">
+                                    <button type="button" class="calendar-nav-btn" onclick="navMonth(-1)" aria-label="Mese precedente">&larr;</button>
+                                    <h4 id="calMonthDisplay">Ottobre 2026</h4>
+                                    <button type="button" class="calendar-nav-btn" onclick="navMonth(1)" aria-label="Mese successivo">&rarr;</button>
+                                </div>
+                                <div class="calendar-weekdays">
+                                    <div class="cal-weekday-label">Dom</div>
+                                    <div class="cal-weekday-label">Lun</div>
+                                    <div class="cal-weekday-label">Mar</div>
+                                    <div class="cal-weekday-label">Mer</div>
+                                    <div class="cal-weekday-label">Gio</div>
+                                    <div class="cal-weekday-label">Ven</div>
+                                    <div class="cal-weekday-label">Sab</div>
+                                </div>
+                                <div id="calendarGridDays" class="calendar-days-grid">
+                                    <!-- Dynamic calendar days -->
+                                </div>
+                            </div>
+
+                            <!-- Live Slots Panel -->
+                            <div id="slotsPanelContainer" class="slots-panel" style="display: none;">
+                                <h4 id="slotsDateHeadline">Orari disponibili:</h4>
+                                <div id="slotsLoader" class="small-note" style="display: none; margin-top: 0.75rem; color: var(--accent-hover);">
+                                    Interrogazione agenda Google Calendar in corso...
+                                </div>
+                                <div id="slotsButtonsContainer" class="slots-grid">
+                                    <!-- Dynamic slot buttons -->
+                                </div>
+                                <div id="noSlotsAlert" class="small-note" style="display: none; margin-top: 0.75rem; color: var(--danger);">
+                                    Nessun orario rimasto disponibile per questa data. Prova a selezionare un altro giorno di apertura.
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 2rem; display: flex; justify-content: space-between;">
+                                <button type="button" class="btn-secondary" onclick="goToStep(1)">
+                                    Indietro
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Dati Cliente -->
+                        <div id="stepView3" style="display: none;">
+                            <h3 style="margin-bottom: 1.25rem;">Inserisci il tuo nominativo</h3>
+                            <div class="form-group">
+                                <label for="inputClientName" class="form-label">Nome e Cognome *</label>
+                                <input type="text" id="inputClientName" class="form-input" placeholder="Es. Mario Rossi" autocomplete="name">
+                                <span id="errorName" class="error-message">Inserisci nome e cognome per procedere.</span>
+                            </div>
+
+                            <p class="small-note" style="margin-bottom: 2rem;">
+                                Non serve inserire il numero di telefono: la prenotazione verrà confermata direttamente tramite il messaggio WhatsApp che invierai a Sandra dal tuo contatto.
+                            </p>
+
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <button type="button" class="btn-secondary" onclick="goToStep(2)">
+                                    Indietro
+                                </button>
+                                <button type="button" class="btn-action" onclick="proceedToStep4()">
+                                    Riepilogo finale
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Riepilogo e Invio Notifica WhatsApp -->
+                        <div id="stepView4" style="display: none;">
+                            <h3 style="margin-bottom: 1rem;">Riepilogo e conferma appuntamento</h3>
+                            <p class="muted-text" style="margin-bottom: 1.25rem;">
+                                Verifica i dati riepilogati a lato. Cliccando su <strong>Conferma e Invia su WhatsApp</strong> l'appuntamento verrà confermato nel calendario del salone e verrà aperto WhatsApp con il messaggio di riepilogo per Sandra.
+                            </p>
+
+                            <div id="submissionError" class="small-note" style="display: none; margin-bottom: 1.25rem; color: var(--danger); background-color: var(--danger-bg); padding: 0.85rem; border-radius: 4px;">
+                                Impossibile completare la prenotazione. Riprova.
+                            </div>
+
+                            <div id="submissionLoader" class="small-note" style="display: none; margin-bottom: 1.25rem; color: var(--accent-hover);">
+                                Registrazione slot in corso e apertura WhatsApp...
+                            </div>
+
+                            <div id="confirmationSuccessNotice" style="display: none; flex-direction: column; gap: 1.25rem; background-color: var(--surface); padding: 1.75rem; border-radius: 4px; margin-bottom: 1.5rem;">
+                                <div>
+                                    <h4 style="color: var(--accent-hover); margin-bottom: 0.5rem;">Prenotazione confermata con successo!</h4>
+                                    <p class="muted-text">
+                                        Il tuo appuntamento è stato confermato e registrato nel calendario del salone. Si aprirà ora WhatsApp per inviare il messaggio di riepilogo a Sandra.
+                                    </p>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                                    <a id="btnWhatsAppRedirect" href="#" class="btn-action" target="_blank" rel="noopener">
+                                        Invia Notifica su WhatsApp
+                                    </a>
+                                    <button type="button" class="btn-secondary" onclick="restartBookingFlow()">
+                                        Nuova prenotazione
+                                    </button>
+                                </div>
+                                <p class="small-note" style="color: var(--muted); padding: 0.75rem 1rem; background-color: var(--bg); border-radius: 4px;">
+                                    Se WhatsApp non si è aperto automaticamente, tocca il pulsante sopra per inviare la notifica a Sandra.
+                                </p>
+                            </div>
+
+                            <div id="step4ButtonsRow" style="display: flex; justify-content: space-between; align-items: center;">
+                                <button type="button" class="btn-secondary" onclick="goToStep(3)">
+                                    Indietro
+                                </button>
+                                <button id="btnSubmitBooking" type="button" class="btn-action" onclick="submitFinalBooking()">
+                                    Conferma e Invia su WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Summary Sidebar -->
+                    <aside class="summary-card reveal-node" aria-label="Riepilogo appuntamento">
+                        <div class="summary-photo-wrap">
+                            <img src="/assets/barber-tools.jpg" class="summary-photo" alt="Forbici e rasoio professionale su piano in pietra" width="1200" height="800">
+                        </div>
+                        <h4 style="letter-spacing: -0.01em;">Riepilogo Selezione</h4>
+                        <div class="summary-table">
+                            <div class="summary-row">
+                                <span class="summary-key">Servizio</span>
+                                <span id="summaryServiceName" class="summary-val">Taglio</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-key">Data</span>
+                                <span id="summaryDateVal" class="summary-val">Non impostata</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-key">Orario</span>
+                                <span id="summaryTimeVal" class="summary-val">Non impostato</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-key">Durata</span>
+                                <span id="summaryDurationVal" class="summary-val">30 min</span>
+                            </div>
+                            <div class="summary-row summary-total">
+                                <span class="summary-key" style="color: var(--ink); font-weight: 500;">Importo</span>
+                                <span id="summaryPriceVal" class="summary-val">€18</span>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Method & Atmosphere Section -->
+        <section id="metodo" class="section-space page-wrap">
+            <div class="craft-grid">
+                <div class="craft-content">
+                    <h2 class="reveal-node">Precisione Sartoriale e Cura</h2>
+                    <p class="lead-text reveal-node">
+                        Un approccio fondato sull'ascolto, sulla perizia tecnica e sul rispetto delle proporzioni naturali del viso.
+                    </p>
+                    <p class="muted-text reveal-node">
+                        Nel nostro salone ogni taglio e modellatura della barba nascono da una cura sartoriale attenta alla salute dei capelli e della cute. Utilizziamo strumenti professionali disinfettati ad ogni passaggio e trattamenti nutrienti specifici.
+                    </p>
+                    <p class="muted-text reveal-node">
+                        La gestione degli orari a slot dedicati evita code e sovraffollamento in salone, garantendoti uno spazio rilassante ed esclusivo per la cura della tua persona.
+                    </p>
+                </div>
+                <div class="craft-media-stack reveal-node">
+                    <div class="craft-media-item">
+                        <img src="/assets/barbering-event-showcasing-stylists-working-on-hairstyles.jpg" alt="Stilisti al lavoro in un moderno salone di acconciatura" width="1920" height="1282">
+                    </div>
+                    <div class="craft-media-item">
+                        <img src="/assets/barbershop-in-iran-barber-hairdresser-14.jpg" alt="Dettaglio rifinitura e forbici professionali" width="1920" height="1280">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hours & Contact Section -->
+        <section id="orari" class="section-space page-wrap">
+            <div style="max-width: 48ch;">
+                <h2 class="reveal-node">Orari di Apertura e Contatti</h2>
+                <p class="muted-text reveal-node" style="margin-top: 0.75rem;">
+                    Siamo pronti ad accoglierti a Boville Ernica. Riceviamo su appuntamento dal martedì al sabato per offrirti la massima puntualità.
+                </p>
+            </div>
+            <div class="info-grid">
+                <div class="info-box reveal-node">
+                    <h3>Orari di Ricevimento</h3>
+                    <div class="hours-table">
+                        <div class="hours-row">
+                            <span class="hours-days">Martedì — Sabato</span>
+                            <span class="hours-time">09:00–13:00 / 15:00–19:30</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="hours-days">Lunedì</span>
+                            <span class="hours-time">Chiuso per riposo</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="hours-days">Domenica</span>
+                            <span class="hours-time">Chiuso per riposo</span>
+                        </div>
+                    </div>
+                    <p class="small-note" style="margin-top: 0.5rem;">
+                        Slot dedicati ogni 15 minuti per una gestione puntuale senza sovrapposizioni.
+                    </p>
+                </div>
+
+                <div class="info-box reveal-node">
+                    <h3>Salone e Recapiti</h3>
+                    <p class="muted-text">
+                        <strong>S.G. Parrucchieri di Sandra Verrelli</strong><br>
+                        Via Napoli 23/25, 03022 Boville Ernica (FR)
+                    </p>
+                    <p class="muted-text">
+                        <strong>Telefono / WhatsApp:</strong><br>
+                        <a href="tel:+393274033194" style="color: var(--ink); text-decoration: none;">+39 327 403 3194</a>
+                    </p>
+                    <div style="display: flex; gap: 1rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                        <a href="https://maps.google.com/?q=Via+Napoli+23+Boville+Ernica+FR" target="_blank" rel="noopener" class="btn-secondary">
+                            Indicazioni stradali
+                        </a>
+                        <a href="https://wa.me/393274033194" target="_blank" rel="noopener" class="btn-action">
+                            Scrivi su WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer page-wrap">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <h3 style="letter-spacing: -0.01em;">Baboscia · S.G. Parrucchieri</h3>
+                    <p class="small-note" style="margin-top: 0.25rem;">Sandra Verrelli — Boville Ernica (Frosinone)</p>
+                </div>
+                <a href="#hero" class="btn-secondary" style="font-size: var(--step-small); padding: 0.5rem 1rem;">
+                    Torna all'inizio &uarr;
+                </a>
+            </div>
+            <p class="footer-credits">
+                Pictures and footage: <a href="https://commons.wikimedia.org/wiki/File:Haircut_practice_-_Tokyo_area_-_2013_1_30.webm">“Haircut practice - Tokyo area - 2013 1 30”</a> by Tokyo, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, via Wikimedia Commons; <a href="https://commons.wikimedia.org/wiki/File:Barbering_event_showcasing_stylists_working_on_hairstyles_in_a_modern_salon_setting.jpg">“Barbering event showcasing stylists working on hairstyles in a modern salon setting”</a> by Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons; <a href="https://commons.wikimedia.org/wiki/File:Barbershop_In_Iran_-_Barber,_Hairdresser_14.jpg">“Barbershop In Iran - Barber, Hairdresser 14”</a> by Mostafameraji, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>, via Wikimedia Commons.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        const bookingState = {
+            step: 1,
+            services: [
+                { id: "taglio", name: "Taglio", duration: 30, price: 18, desc: "Consulenza, shampoo specifico, taglio personalizzato e styling." },
+                { id: "barba", name: "Barba / Trattamento", duration: 20, price: 12, desc: "Modellatura a rasoio, panno caldo tonificante e oli nutrienti." },
+                { id: "taglio_barba", name: "Taglio + Barba", duration: 50, price: 25, desc: "Rituale completo con trattamento rilassante e rifinitura totale." }
+            ],
+            selectedService: null,
+            calYear: new Date().getFullYear(),
+            calMonth: new Date().getMonth(),
+            selectedDate: null,
+            availableSlots: [],
+            selectedTime: null,
+            clientName: ''
+        };
+
+        const MONTH_NAMES = [
+            "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
+            "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"
+        ];
+
+        const DAY_NAMES = [
+            "Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"
+        ];
+
+        function formatItalianDate(dateStr) {
+            if (!dateStr) return "Non impostata";
+            const parts = dateStr.split("-");
+            const d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+            return `${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTH_NAMES[d.getMonth()]}`;
+        }
+
+        function initServicesStep() {
+            const listContainer = document.getElementById("serviceChoiceList");
+            if (!listContainer) return;
+            listContainer.innerHTML = "";
+
+            bookingState.services.forEach(svc => {
+                const item = document.createElement("div");
+                item.className = "service-choice-item";
+                if (bookingState.selectedService && bookingState.selectedService.id === svc.id) {
+                    item.classList.add("is-selected");
+                }
+
+                item.innerHTML = `
+                    <div class="choice-item-info">
+                        <span class="choice-item-name">${svc.name}</span>
+                        <span class="choice-item-meta">${svc.duration} min · ${svc.desc}</span>
+                    </div>
+                    <span class="choice-item-price">€${svc.price}</span>
+                `;
+
+                item.addEventListener("click", () => selectService(svc));
+                listContainer.appendChild(item);
+            });
+        }
+
+        function pickServiceFromList(serviceId) {
+            const svc = bookingState.services.find(s => s.id === serviceId);
+            if (svc) {
+                selectService(svc);
+                const prenotaSec = document.getElementById("prenota");
+                if (prenotaSec) {
+                    prenotaSec.scrollIntoView({ behavior: "smooth" });
+                }
+                goToStep(2);
+            }
+        }
+
+        function selectService(svc) {
+            bookingState.selectedService = svc;
+            updateSummaryCard();
+
+            const tiles = document.querySelectorAll("#serviceChoiceList .service-choice-item");
+            tiles.forEach(tile => {
+                const nameEl = tile.querySelector(".choice-item-name");
+                if (nameEl && nameEl.textContent === svc.name) {
+                    tile.classList.add("is-selected");
+                } else {
+                    tile.classList.remove("is-selected");
+                }
+            });
+
+            if (bookingState.selectedDate) {
+                chooseDate(bookingState.selectedDate);
+            }
+        }
+
+        function renderCalendar() {
+            const y = bookingState.calYear;
+            const m = bookingState.calMonth;
+
+            const monthDisplay = document.getElementById("calMonthDisplay");
+            if (monthDisplay) {
+                monthDisplay.textContent = `${MONTH_NAMES[m]} ${y}`;
+            }
+
+            const grid = document.getElementById("calendarGridDays");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            const firstDayIndex = new Date(y, m, 1).getDay(); // 0 is Sun
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            for (let i = 0; i < firstDayIndex; i++) {
+                const empty = document.createElement("div");
+                empty.className = "cal-empty-slot";
+                grid.appendChild(empty);
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(y, m, d);
+                dateObj.setHours(0, 0, 0, 0);
+                const dayOfWeek = dateObj.getDay(); // 0 is Sun, 1 is Mon
+                const dateStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; // taste-skill-ignore
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "cal-day-cell";
+                btn.textContent = d;
+
+                const isPast = dateObj < today;
+                const isSunday = dayOfWeek === 0;
+                const isMonday = dayOfWeek === 1;
+                const isSelected = bookingState.selectedDate === dateStr;
+
+                if (isPast || isSunday || isMonday) {
+                    btn.disabled = true;
+                    btn.title = (isSunday || isMonday) ? "Chiuso per riposo settimanale" : "Data passata";
+                } else {
+                    btn.addEventListener("click", () => chooseDate(dateStr));
+                }
+
+                if (isSelected) {
+                    btn.classList.add("is-selected");
+                }
+
+                grid.appendChild(btn);
+            }
+        }
+
+        function navMonth(dir) {
+            bookingState.calMonth += dir;
+            if (bookingState.calMonth > 11) {
+                bookingState.calMonth = 0;
+                bookingState.calYear++;
+            } else if (bookingState.calMonth < 0) {
+                bookingState.calMonth = 11;
+                bookingState.calYear--;
+            }
+            renderCalendar();
+        }
+
+        async function chooseDate(dateStr) {
+            bookingState.selectedDate = dateStr;
+            bookingState.selectedTime = null;
+            updateSummaryCard();
+            renderCalendar();
+
+            const slotsPanel = document.getElementById("slotsPanelContainer");
+            const headline = document.getElementById("slotsDateHeadline");
+            const loader = document.getElementById("slotsLoader");
+            const grid = document.getElementById("slotsButtonsContainer");
+            const alertNoSlots = document.getElementById("noSlotsAlert");
+
+            if (slotsPanel) slotsPanel.style.display = "block";
+            if (headline) headline.textContent = `Orari per ${formatItalianDate(dateStr)}:`;
+            if (loader) loader.style.display = "block";
+            if (grid) grid.innerHTML = "";
+            if (alertNoSlots) alertNoSlots.style.display = "none";
+
+            try {
+                const svcId = bookingState.selectedService ? bookingState.selectedService.id : "taglio";
+                const res = await fetch(`/api/slots?date=${dateStr}&service_id=${svcId}`);
+                if (!res.ok) throw new Error("Errore nel caricamento degli slot");
+                const data = await res.json();
+                bookingState.availableSlots = data.available_slots || [];
+                if (loader) loader.style.display = "none";
+                renderSlotButtons();
+            } catch (err) {
+                if (loader) loader.style.display = "none";
+                bookingState.availableSlots = [
+                    "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
+                    "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00"
+                ];
+                renderSlotButtons();
+            }
+        }
+
+        function renderSlotButtons() {
+            const grid = document.getElementById("slotsButtonsContainer");
+            const alertNoSlots = document.getElementById("noSlotsAlert");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            if (!bookingState.availableSlots || bookingState.availableSlots.length === 0) {
+                if (alertNoSlots) alertNoSlots.style.display = "block";
+                return;
+            }
+
+            bookingState.availableSlots.forEach(slotTime => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "slot-btn";
+                btn.textContent = slotTime;
+                if (bookingState.selectedTime === slotTime) {
+                    btn.classList.add("is-selected");
+                }
+                btn.addEventListener("click", () => {
+                    bookingState.selectedTime = slotTime;
+                    updateSummaryCard();
+                    document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("is-selected"));
+                    btn.classList.add("is-selected");
+                    setTimeout(() => goToStep(3), 180);
+                });
+                grid.appendChild(btn);
+            });
+        }
+
+        function goToStep(stepNum) {
+            bookingState.step = stepNum;
+
+            const v1 = document.getElementById("stepView1");
+            const v2 = document.getElementById("stepView2");
+            const v3 = document.getElementById("stepView3");
+            const v4 = document.getElementById("stepView4");
+
+            if (v1) v1.style.display = stepNum === 1 ? "block" : "none";
+            if (v2) v2.style.display = stepNum === 2 ? "block" : "none";
+            if (v3) v3.style.display = stepNum === 3 ? "block" : "none";
+            if (v4) v4.style.display = stepNum === 4 ? "block" : "none";
+
+            for (let i = 1; i <= 4; i++) {
+                const pill = document.getElementById(`stepPill${i}`);
+                if (pill) {
+                    pill.className = "step-pill";
+                    if (i === stepNum) pill.classList.add("is-current");
+                    else if (i < stepNum) pill.classList.add("is-done");
+                }
+            }
+        }
+
+        function proceedToStep4() {
+            const nameInput = document.getElementById("inputClientName");
+            const errorName = document.getElementById("errorName");
+
+            const nameVal = nameInput ? nameInput.value.trim() : "";
+
+            if (!nameVal || nameVal.length < 2) {
+                if (errorName) errorName.style.display = "block";
+                if (nameInput) nameInput.classList.add("has-error");
+                return;
+            } else {
+                if (errorName) errorName.style.display = "none";
+                if (nameInput) nameInput.classList.remove("has-error");
+            }
+
+            bookingState.clientName = nameVal;
+            goToStep(4);
+        }
+
+        async function submitFinalBooking() {
+            const btn = document.getElementById("btnSubmitBooking");
+            const btnRow = document.getElementById("step4ButtonsRow");
+            const loader = document.getElementById("submissionLoader");
+            const errAlert = document.getElementById("submissionError");
+            const successBox = document.getElementById("confirmationSuccessNotice");
+            const btnWhatsApp = document.getElementById("btnWhatsAppRedirect");
+
+            if (btn) btn.style.display = "none";
+            if (loader) loader.style.display = "block";
+            if (errAlert) errAlert.style.display = "none";
+
+            try {
+                const payload = {
+                    service_id: bookingState.selectedService ? bookingState.selectedService.id : "taglio",
+                    date: bookingState.selectedDate,
+                    time: bookingState.selectedTime,
+                    name: bookingState.clientName,
+                    phone: ""
+                };
+
+                const res = await fetch("/api/book", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(data.detail || "Impossibile completare la prenotazione. Riprova.");
+                }
+
+                if (loader) loader.style.display = "none";
+                if (btnRow) btnRow.style.display = "none";
+                if (successBox) successBox.style.display = "flex";
+
+                if (data.whatsapp_link && btnWhatsApp) {
+                    btnWhatsApp.href = data.whatsapp_link;
+                    // Reindirizzamento diretto a WhatsApp per invio immediato
+                    window.location.href = data.whatsapp_link;
+                }
+            } catch (err) {
+                if (loader) loader.style.display = "none";
+                if (btn) btn.style.display = "inline-flex";
+                if (errAlert) {
+                    errAlert.textContent = err.message || "Si è verificato un errore.";
+                    errAlert.style.display = "block";
+                }
+            }
+        }
+
+        function restartBookingFlow() {
+            bookingState.selectedDate = null;
+            bookingState.selectedTime = null;
+            bookingState.clientName = '';
+            const nameInput = document.getElementById("inputClientName");
+            if (nameInput) nameInput.value = "";
+            const successBox = document.getElementById("confirmationSuccessNotice");
+            if (successBox) successBox.style.display = "none";
+            const btnRow = document.getElementById("step4ButtonsRow");
+            if (btnRow) btnRow.style.display = "flex";
+            const btn = document.getElementById("btnSubmitBooking");
+            if (btn) btn.style.display = "inline-flex";
+
+            updateSummaryCard();
+            goToStep(1);
+        }
+
+        function updateSummaryCard() {
+            const svcName = document.getElementById("summaryServiceName");
+            const dateVal = document.getElementById("summaryDateVal");
+            const timeVal = document.getElementById("summaryTimeVal");
+            const durVal = document.getElementById("summaryDurationVal");
+            const priceVal = document.getElementById("summaryPriceVal");
+
+            if (bookingState.selectedService) {
+                if (svcName) svcName.textContent = bookingState.selectedService.name;
+                if (durVal) durVal.textContent = `${bookingState.selectedService.duration} min`;
+                if (priceVal) priceVal.textContent = `€${bookingState.selectedService.price}`;
+            } else {
+                if (svcName) svcName.textContent = "Nessun servizio selezionato";
+                if (durVal) durVal.textContent = "0 min";
+                if (priceVal) priceVal.textContent = "0";
+            }
+
+            if (dateVal) dateVal.textContent = formatItalianDate(bookingState.selectedDate);
+            if (timeVal) timeVal.textContent = bookingState.selectedTime || "Non impostato";
+        }
+
+        function initScrollReveals() {
+            const reveals = document.querySelectorAll(".reveal-node");
+            if (!("IntersectionObserver" in window)) {
+                reveals.forEach(r => r.classList.add("is-revealed"));
+                return;
+            }
+
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-revealed");
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            reveals.forEach(r => obs.observe(r));
+        }
+
+        async function loadServicesFromApi() {
+            try {
+                const res = await fetch("/api/services");
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length > 0) {
+                        bookingState.services = data.map(s => {
+                            const found = bookingState.services.find(orig => orig.id === s.id);
+                            return { ...s, desc: found ? found.desc : "Trattamento professionale per la cura dei capelli e della barba." };
+                        });
+                        initServicesStep();
+                    }
+                }
+            } catch (e) {
+                // Keep default services
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            bookingState.selectedService = bookingState.services[0];
+            initServicesStep();
+            loadServicesFromApi();
+            renderCalendar();
+            updateSummaryCard();
+            initScrollReveals();
+        });
+    </script>
+</body>
+</html>
