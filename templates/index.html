@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baboscia — S.G. Parrucchieri Sandra Verrelli · Prenotazioni</title>
+    <title>S&amp;G Parrucchieri · Torrice, Prenotazioni Online</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="preconnect" href="https://api.fontshare.com">
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -143,6 +143,21 @@
         .brand-link {
             text-decoration: none;
             color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
             display: flex;
             flex-direction: column;
         }
@@ -729,16 +744,17 @@
 
         .craft-media-stack {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 1.25rem;
             width: 100%;
+            margin-top: 2rem;
         }
 
         .craft-media-item {
             background-color: var(--surface);
             border-radius: 4px;
             overflow: hidden;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 1 / 1;
             width: 100%;
         }
 
@@ -747,7 +763,106 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            filter: brightness(0.9) contrast(1.05);
+            transition: transform 0.35s ease;
+        }
+
+        .craft-media-item:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Google Reviews Section */
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .reviews-score-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+            color: var(--ink);
+            font-size: var(--step-body);
+        }
+
+        .reviews-stars {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            color: #f59e0b;
+        }
+
+        .reviews-editorial {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 2rem;
+            margin-top: 2.25rem;
+            align-items: start;
+        }
+
+        .review-featured {
+            background-color: var(--surface);
+            padding: 2.25rem;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .review-featured-quote {
+            color: var(--ink);
+            font-size: var(--step-lead);
+            line-height: 1.4;
+            font-weight: 400;
+        }
+
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .review-row {
+            background-color: var(--surface-subtle);
+            padding: 1.25rem 1.5rem;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .review-row-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .review-quote {
+            color: var(--ink);
+            font-size: var(--step-body);
+            line-height: 1.5;
+        }
+
+        .review-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .review-author {
+            color: var(--ink);
+            font-weight: 500;
+            font-size: var(--step-body);
+        }
+
+        .review-date {
+            color: var(--muted);
+            font-size: var(--step-small);
         }
 
         /* Hours & Info Section */
@@ -860,6 +975,14 @@
                 grid-template-columns: 1fr;
             }
 
+            .craft-media-stack {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reviews-editorial {
+                grid-template-columns: 1fr;
+            }
+
             .info-grid {
                 grid-template-columns: 1fr;
             }
@@ -875,7 +998,7 @@
             }
 
             .craft-media-stack {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .hero-meta-bar {
@@ -887,16 +1010,20 @@
 <body>
     <header class="site-nav">
         <div class="page-wrap nav-inner">
-            <a href="#hero" class="brand-link" aria-label="Baboscia Home">
-                <span class="brand-title">Baboscia</span>
-                <span class="brand-subtitle">S.G. Parrucchieri · Sandra Verrelli</span>
+            <a href="#hero" class="brand-link" aria-label="S&G Parrucchieri Home">
+                <img src="/assets/sg-logo.jpg" alt="Logo S&G Parrucchieri" class="brand-logo" width="150" height="150">
+                <div class="brand-text">
+                    <span class="brand-title">S&amp;G Parrucchieri</span>
+                    <span class="brand-subtitle">Sandra Verrelli · Torrice</span>
+                </div>
             </a>
             <nav aria-label="Navigazione principale">
                 <ul class="nav-links">
                     <li><a href="#servizi">Listino</a></li>
                     <li><a href="#prenota">Prenota</a></li>
-                    <li><a href="#metodo">Il Metodo</a></li>
-                    <li><a href="#orari">Orari e Sede</a></li>
+                    <li><a href="#galleria">Galleria</a></li>
+                    <li><a href="#recensioni">Recensioni</a></li>
+                    <li><a href="#orari">Orari</a></li>
                 </ul>
             </nav>
             <a href="#prenota" class="btn-action">Prenota ora</a>
@@ -908,12 +1035,12 @@
         <section id="hero" class="hero-section page-wrap">
             <div class="hero-grid">
                 <div class="hero-content">
-                    <h1 class="reveal-node">Baboscia Salone e Barbiere</h1>
+                    <h1 class="reveal-node">S&amp;G Parrucchieri</h1>
                     <p class="lead-text reveal-node">
-                        Cura sartoriale di taglio e barba a Boville Ernica. Scegli il tuo trattamento, prenota lo slot e convalida l'appuntamento inviando il messaggio WhatsApp a Sandra.
+                        Il tuo benessere e la tua soddisfazione sono la nostra missione quotidiana. Scegli il trattamento, prenota data e orario online e invia il riepilogo su WhatsApp a Sandra.
                     </p>
                     <p class="muted-text reveal-node">
-                        Nessun tempo di attesa in salone. Riceviamo dal martedì al sabato su appuntamento con conferma obbligatoria via WhatsApp.
+                        Nessun tempo di attesa in salone. Riceviamo dal martedì al sabato su appuntamento a Torrice, lungo la SR Casilina.
                     </p>
                     <div class="hero-actions reveal-node">
                         <a href="#prenota" class="btn-action">Scegli data e orario</a>
@@ -921,24 +1048,21 @@
                     </div>
                     <div class="hero-meta-bar reveal-node">
                         <div class="hero-meta-item">
-                            <span class="hero-meta-label">Orario Continuato</span>
+                            <span class="hero-meta-label">Orari</span>
                             <span class="hero-meta-value">09:00–13:00 / 15:00–19:30</span>
                         </div>
                         <div class="hero-meta-item">
                             <span class="hero-meta-label">Giorni Lavorativi</span>
-                            <span class="hero-meta-value">Martedì — Sabato</span>
+                            <span class="hero-meta-value">Martedì - Sabato</span>
                         </div>
                         <div class="hero-meta-item">
                             <span class="hero-meta-label">Sede</span>
-                            <span class="hero-meta-value">Via Napoli 23/25, Boville Ernica</span>
+                            <span class="hero-meta-value">SR Casilina, 47 · Torrice (FR)</span>
                         </div>
                     </div>
                 </div>
                 <div class="hero-media-wrap reveal-node">
-                    <video class="hero-video" autoplay loop muted playsinline poster="/assets/haircut-practice-tokyo-area-2013-1-30-poster.jpg">
-                        <source src="/assets/haircut-practice-tokyo-area-2013-1-30.webm" type="video/webm">
-                        <img src="/assets/barbering-event-showcasing-stylists-working-on-hairstyles.jpg" alt="Stilista al lavoro in salone moderno" width="1920" height="1282">
-                    </video>
+                    <img class="hero-video" src="/assets/ig-salon-interior.jpg" alt="Interno del salone S&G Parrucchieri a Torrice" width="640" height="640" style="object-position: center 22%;">
                     <div class="hero-badge-overlay">
                         <div class="hero-badge-status">
                             <span class="status-dot"></span>
@@ -950,7 +1074,7 @@
             </div>
         </section>
 
-        <!-- Services Section — Prices like a menu Blueprint -->
+        <!-- Services Section -->
         <section id="servizi" class="section-space page-wrap">
             <div class="services-header">
                 <h2 class="reveal-node">I Nostri Servizi e Trattamenti</h2>
@@ -1170,7 +1294,7 @@
                     <!-- Right: Summary Sidebar -->
                     <aside class="summary-card reveal-node" aria-label="Riepilogo appuntamento">
                         <div class="summary-photo-wrap">
-                            <img src="/assets/barber-tools.jpg" class="summary-photo" alt="Forbici e rasoio professionale su piano in pietra" width="1200" height="800">
+                            <img src="/assets/ig-salon-interior.jpg" class="summary-photo" alt="Salone S&G Parrucchieri a Torrice" width="640" height="640">
                         </div>
                         <h4 style="letter-spacing: -0.01em;">Riepilogo Selezione</h4>
                         <div class="summary-table">
@@ -1200,28 +1324,120 @@
             </div>
         </section>
 
-        <!-- Method & Atmosphere Section -->
-        <section id="metodo" class="section-space page-wrap">
-            <div class="craft-grid">
-                <div class="craft-content">
-                    <h2 class="reveal-node">Precisione Sartoriale e Cura</h2>
-                    <p class="lead-text reveal-node">
-                        Un approccio fondato sull'ascolto, sulla perizia tecnica e sul rispetto delle proporzioni naturali del viso.
-                    </p>
-                    <p class="muted-text reveal-node">
-                        Nel nostro salone ogni taglio e modellatura della barba nascono da una cura sartoriale attenta alla salute dei capelli e della cute. Utilizziamo strumenti professionali disinfettati ad ogni passaggio e trattamenti nutrienti specifici.
-                    </p>
-                    <p class="muted-text reveal-node">
-                        La gestione degli orari a slot dedicati evita code e sovraffollamento in salone, garantendoti uno spazio rilassante ed esclusivo per la cura della tua persona.
+        <!-- Instagram Gallery Section -->
+        <section id="galleria" class="section-space page-wrap">
+            <div class="reviews-header">
+                <div style="max-width: 48ch;">
+                    <h2 class="reveal-node">Il Nostro Salone su Instagram</h2>
+                    <p class="muted-text reveal-node" style="margin-top: 0.75rem;">
+                        Tagli, acconciature, colore e cura quotidiana realizzati nel nostro salone S&amp;G Parrucchieri a Torrice.
                     </p>
                 </div>
-                <div class="craft-media-stack reveal-node">
-                    <div class="craft-media-item">
-                        <img src="/assets/barbering-event-showcasing-stylists-working-on-hairstyles.jpg" alt="Stilisti al lavoro in un moderno salone di acconciatura" width="1920" height="1282">
+                <a href="https://www.instagram.com/sg_parrucchierii/" target="_blank" rel="noopener" class="btn-secondary reveal-node">
+                    Segui @sg_parrucchierii
+                </a>
+            </div>
+            <div class="craft-media-stack reveal-node">
+                <div class="craft-media-item">
+                    <img src="/assets/ig-salon-interior.jpg" alt="Interno del salone S&G Parrucchieri e acconciatura raccolta" width="640" height="640" loading="lazy">
+                </div>
+                <div class="craft-media-item">
+                    <img src="/assets/ig-updo.jpg" alt="Acconciatura raccolta elegante da cerimonia S&G Parrucchieri" width="640" height="640" loading="lazy">
+                </div>
+                <div class="craft-media-item">
+                    <img src="/assets/ig-curls.jpg" alt="Semiraccolto con onde morbide realizzato da S&G Parrucchieri" width="640" height="640" loading="lazy">
+                </div>
+                <div class="craft-media-item">
+                    <img src="/assets/ig-copper-waves.jpg" alt="Onde luminose tono rame in salone S&G Parrucchieri" width="640" height="640" loading="lazy">
+                </div>
+                <div class="craft-media-item">
+                    <img src="/assets/ig-sleek-color.jpg" alt="Colore brillante e piega liscia S&G Parrucchieri" width="640" height="640" loading="lazy">
+                </div>
+                <div class="craft-media-item">
+                    <img src="/assets/ig-chestnut-curls.jpg" alt="Boccoli castani con fermaglio gioiello S&G Parrucchieri" width="640" height="640" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Google Maps Reviews Section -->
+        <section id="recensioni" class="section-space page-wrap">
+            <div class="reviews-header">
+                <div style="max-width: 50ch;">
+                    <h2 class="reveal-node">Recensioni su Google Maps</h2>
+                    <div class="reviews-score-bar reveal-node">
+                        <span class="reviews-stars" aria-label="4,8 stelle su 5">
+                            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8L10 1.5z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8L10 1.5z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8L10 1.5z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8L10 1.5z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8L10 1.5z"/></svg>
+                        </span>
+                        <strong>4,8 / 5</strong>
+                        <span class="muted-text">· 19 recensioni verificate</span>
                     </div>
-                    <div class="craft-media-item">
-                        <img src="/assets/barbershop-in-iran-barber-hairdresser-14.jpg" alt="Dettaglio rifinitura e forbici professionali" width="1920" height="1280">
+                </div>
+                <a href="https://www.google.com/maps/place/S.G.+Parrucchieri+Verrelli+Sandra/@41.6233755,13.3843256,17z/data=!3m1!4b1!4m6!3m5!1s0x13254ef9b35540ed:0x682799c62be0f32a!8m2!3d41.6233755!4d13.3843256!16s%2Fg%2F12hkx4m_j" target="_blank" rel="noopener" class="btn-secondary reveal-node">
+                    Leggi su Google Maps
+                </a>
+            </div>
+            <div class="reviews-editorial reveal-node">
+                <article class="review-featured">
+                    <div class="reviews-stars" aria-label="5 stelle su 5">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8L10 1.5z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8L10 1.5z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8L10 1.5z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8L10 1.5z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8 4.8 17.5l1-5.8-4.2-4.1 5.8-.8L10 1.5z"/></svg>
                     </div>
+                    <p class="review-featured-quote">
+                        “Molto professionale e molto simpatica. Consigliatissima”
+                    </p>
+                    <div class="review-meta">
+                        <span class="review-author">Giorgio Brunet</span>
+                        <span class="review-date">5 su 5 · Recensione Google · 3 anni fa</span>
+                    </div>
+                </article>
+
+                <div class="reviews-list">
+                    <article class="review-row">
+                        <div class="review-row-head">
+                            <span class="review-author">Maurizio Vincenzi</span>
+                            <span class="review-date">5 su 5 · 8 anni fa</span>
+                        </div>
+                        <p class="review-quote">“Locale ben curato nel arredamento collaboratrici gentili e professionali”</p>
+                    </article>
+
+                    <article class="review-row">
+                        <div class="review-row-head">
+                            <span class="review-author">Gianna Verrelli</span>
+                            <span class="review-date">5 su 5 · 4 anni fa</span>
+                        </div>
+                        <p class="review-quote">“Gentilissima e professionale”</p>
+                    </article>
+
+                    <article class="review-row">
+                        <div class="review-row-head">
+                            <span class="review-author">Annamaria Molinari</span>
+                            <span class="review-date">5 su 5 · 7 anni fa</span>
+                        </div>
+                        <p class="review-quote">“Simpatiche e brave le ragazze”</p>
+                    </article>
+
+                    <article class="review-row">
+                        <div class="review-row-head">
+                            <span class="review-author">Ignazio Donnarumma</span>
+                            <span class="review-date">5 su 5 · 5 anni fa</span>
+                        </div>
+                        <p class="review-quote">“Otimi professionisti gentili locale buono”</p>
+                    </article>
+
+                    <article class="review-row">
+                        <div class="review-row-head">
+                            <span class="review-author">Geneviève Séquiès</span>
+                            <span class="review-date">5 su 5 · 8 anni fa</span>
+                        </div>
+                        <p class="review-quote">“Gentile bravissime disponibile”</p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -1231,7 +1447,7 @@
             <div style="max-width: 48ch;">
                 <h2 class="reveal-node">Orari di Apertura e Contatti</h2>
                 <p class="muted-text reveal-node" style="margin-top: 0.75rem;">
-                    Siamo pronti ad accoglierti a Boville Ernica. Riceviamo su appuntamento dal martedì al sabato per offrirti la massima puntualità.
+                    Ti aspettiamo nel nostro salone S&amp;G Parrucchieri a Torrice. Riceviamo su appuntamento dal martedì al sabato per offrirti la massima puntualità.
                 </p>
             </div>
             <div class="info-grid">
@@ -1239,7 +1455,7 @@
                     <h3>Orari di Ricevimento</h3>
                     <div class="hours-table">
                         <div class="hours-row">
-                            <span class="hours-days">Martedì — Sabato</span>
+                            <span class="hours-days">Martedì - Sabato</span>
                             <span class="hours-time">09:00–13:00 / 15:00–19:30</span>
                         </div>
                         <div class="hours-row">
@@ -1259,19 +1475,22 @@
                 <div class="info-box reveal-node">
                     <h3>Salone e Recapiti</h3>
                     <p class="muted-text">
-                        <strong>S.G. Parrucchieri di Sandra Verrelli</strong><br>
-                        Via Napoli 23/25, 03022 Boville Ernica (FR)
+                        <strong>S&amp;G Parrucchieri · Sandra Verrelli</strong><br>
+                        SR Casilina, 47 · 03020 Torrice (FR)
                     </p>
                     <p class="muted-text">
-                        <strong>Telefono / WhatsApp:</strong><br>
-                        <a href="tel:+393274033194" style="color: var(--ink); text-decoration: none;">+39 327 403 3194</a>
+                        <strong>Telefono Salone / WhatsApp:</strong><br>
+                        <a href="tel:+390775380733" style="color: var(--ink); text-decoration: none;">0775 380733</a> · <a href="tel:+393274033194" style="color: var(--ink); text-decoration: none;">+39 327 403 3194</a>
                     </p>
-                    <div style="display: flex; gap: 1rem; margin-top: 0.5rem; flex-wrap: wrap;">
-                        <a href="https://maps.google.com/?q=Via+Napoli+23+Boville+Ernica+FR" target="_blank" rel="noopener" class="btn-secondary">
-                            Indicazioni stradali
+                    <div style="display: flex; gap: 0.85rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                        <a href="https://www.google.com/maps/place/S.G.+Parrucchieri+Verrelli+Sandra/@41.6233755,13.3843256,17z/data=!3m1!4b1!4m6!3m5!1s0x13254ef9b35540ed:0x682799c62be0f32a!8m2!3d41.6233755!4d13.3843256!16s%2Fg%2F12hkx4m_j" target="_blank" rel="noopener" class="btn-secondary">
+                            Google Maps
+                        </a>
+                        <a href="https://www.instagram.com/sg_parrucchierii/" target="_blank" rel="noopener" class="btn-secondary">
+                            Instagram
                         </a>
                         <a href="https://wa.me/393274033194" target="_blank" rel="noopener" class="btn-action">
-                            Scrivi su WhatsApp
+                            WhatsApp
                         </a>
                     </div>
                 </div>
@@ -1282,16 +1501,19 @@
     <footer class="site-footer page-wrap">
         <div class="footer-inner">
             <div class="footer-top">
-                <div>
-                    <h3 style="letter-spacing: -0.01em;">Baboscia · S.G. Parrucchieri</h3>
-                    <p class="small-note" style="margin-top: 0.25rem;">Sandra Verrelli — Boville Ernica (Frosinone)</p>
+                <div class="brand-link">
+                    <img src="/assets/sg-logo.jpg" alt="Logo S&G Parrucchieri" class="brand-logo" width="150" height="150">
+                    <div class="brand-text">
+                        <h3 style="letter-spacing: -0.01em;">S&amp;G Parrucchieri</h3>
+                        <p class="small-note" style="margin-top: 0.25rem;">Sandra Verrelli · SR Casilina, 47, Torrice (FR)</p>
+                    </div>
                 </div>
                 <a href="#hero" class="btn-secondary" style="font-size: var(--step-small); padding: 0.5rem 1rem;">
                     Torna all'inizio &uarr;
                 </a>
             </div>
             <p class="footer-credits">
-                Pictures and footage: <a href="https://commons.wikimedia.org/wiki/File:Haircut_practice_-_Tokyo_area_-_2013_1_30.webm">“Haircut practice - Tokyo area - 2013 1 30”</a> by Tokyo, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, via Wikimedia Commons; <a href="https://commons.wikimedia.org/wiki/File:Barbering_event_showcasing_stylists_working_on_hairstyles_in_a_modern_salon_setting.jpg">“Barbering event showcasing stylists working on hairstyles in a modern salon setting”</a> by Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons; <a href="https://commons.wikimedia.org/wiki/File:Barbershop_In_Iran_-_Barber,_Hairdresser_14.jpg">“Barbershop In Iran - Barber, Hairdresser 14”</a> by Mostafameraji, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>, via Wikimedia Commons.
+                Foto e logo ufficiale: <a href="https://www.instagram.com/sg_parrucchierii/" target="_blank" rel="noopener">@sg_parrucchierii</a> · Recensioni verificate da <a href="https://www.google.com/maps/place/S.G.+Parrucchieri+Verrelli+Sandra/@41.6233755,13.3843256,17z/data=!3m1!4b1!4m6!3m5!1s0x13254ef9b35540ed:0x682799c62be0f32a!8m2!3d41.6233755!4d13.3843256!16s%2Fg%2F12hkx4m_j" target="_blank" rel="noopener">Google Maps</a>.
             </p>
         </div>
     </footer>

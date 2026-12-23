@@ -235,8 +235,8 @@ def _slot_disponibili(data: date, service_id: str) -> list[str]:
 # ---------------------------------------------------------------------------
 
 app = FastAPI(
-    title="S.G. Parrucchieri Verrelli Sandra – Booking API",
-    description="Sistema di prenotazione online 100% automatico con sincronizzazione Google Calendar.",
+    title="S&G Parrucchieri – Booking API",
+    description="Sistema di prenotazione online automatico per S&G Parrucchieri con sincronizzazione Google Calendar.",
     version="2.0.0",
 )
 
