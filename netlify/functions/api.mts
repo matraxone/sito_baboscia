@@ -218,6 +218,14 @@ export function createServiceAccountJwt(clientEmail: string, privateKey: string,
   return `${signingInput}.${signature}`;
 }
 
+function hasGoogleCredentials(): boolean {
+  const clientEmail = getEnv("GOOGLE_CLIENT_EMAIL")?.trim();
+  const privateKey = getEnv("GOOGLE_PRIVATE_KEY")?.trim();
+  const credsJsonRaw = getEnv("GOOGLE_CREDENTIALS_JSON")?.trim();
+  const tokenJsonRaw = getEnv("GOOGLE_TOKEN_JSON")?.trim();
+  return Boolean((clientEmail && privateKey) || credsJsonRaw || tokenJsonRaw);
+}
+
 async function getGoogleAccessToken(): Promise<string> {
   if (cachedAccessToken && Date.now() < cachedAccessToken.expiresAtMs - 60_000) {
     return cachedAccessToken.token;
@@ -417,13 +425,15 @@ async function handleGetSlots(url: URL): Promise<Response> {
   }
 
   try {
-    const busyPeriods = await fetchBusyPeriods(
-      parsedDate.year,
-      parsedDate.month,
-      parsedDate.day,
-      calendarId,
-      timeZone,
-    );
+    const busyPeriods = hasGoogleCredentials()
+      ? await fetchBusyPeriods(
+          parsedDate.year,
+          parsedDate.month,
+          parsedDate.day,
+          calendarId,
+          timeZone,
+        )
+      : [];
     const availableSlots = computeAvailableSlots(
       parsedDate.year,
       parsedDate.month,
@@ -546,32 +556,34 @@ async function handleBook(req: Request): Promise<Response> {
   const whatsappNumber = (getEnv("WHATSAPP_NUMBER") || "393274033194").trim();
 
   let eventId = "";
-  try {
-    const token = await getGoogleAccessToken();
-    const res = await fetch(
-      `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
+  if (hasGoogleCredentials()) {
+    try {
+      const token = await getGoogleAccessToken();
+      const res = await fetch(
+        `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(eventoBody),
         },
-        body: JSON.stringify(eventoBody),
-      },
-    );
+      );
 
-    const created = (await res.json().catch(() => ({}))) as {
-      id?: string;
-      error?: { message?: string };
-    };
+      const created = (await res.json().catch(() => ({}))) as {
+        id?: string;
+        error?: { message?: string };
+      };
 
-    if (!res.ok) {
-      throw new Error(created.error?.message || `Errore inserimento evento (${res.status})`);
+      if (!res.ok) {
+        throw new Error(created.error?.message || `Errore inserimento evento (${res.status})`);
+      }
+      eventId = created.id || "";
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      return jsonError(`Errore nella scrittura su Google Calendar: ${message}`, 500);
     }
-    eventId = created.id || "";
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    return jsonError(`Errore nella scrittura su Google Calendar: ${message}`, 500);
   }
 
   const dataItaliana = `${pad2(parsedDate.day)}/${pad2(parsedDate.month)}/${pad4(parsedDate.year)}`;
