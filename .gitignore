@@ -7,4 +7,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .taste-skill/
+.netlify/
+dist/
+
 

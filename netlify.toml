@@ -1,0 +1,15 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "rm -rf dist && mkdir -p dist && cp templates/index.html dist/index.html && cp -r assets dist/assets && printf '%s' '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><text y=\".9em\" font-size=\"90\">✂️</text></svg>' > dist/favicon.svg"
+  publish = "dist"
+  environment = { PYTHON_VERSION = "3.12" }
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/favicon.svg"
+  status = 200
