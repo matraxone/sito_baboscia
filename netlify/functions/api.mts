@@ -588,7 +588,7 @@ async function handleBook(req: Request): Promise<Response> {
 
   const dataItaliana = `${pad2(parsedDate.day)}/${pad2(parsedDate.month)}/${pad4(parsedDate.year)}`;
   const messaggioWhatsapp =
-    `Ciao Sandra! Ho appena confermato la mia prenotazione:\n\n` +
+    `Ciao Gabriele! Ho appena confermato la mia prenotazione:\n\n` +
     `✂️ Servizio: ${servizio.name}\n` +
     `📅 Data: ${dataItaliana}\n` +
     `🕐 Orario: ${timeStr}\n` +

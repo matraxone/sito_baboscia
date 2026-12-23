@@ -382,9 +382,9 @@ async def book_appointment(req: BookingRequest):
             detail=f"Errore nella scrittura su Google Calendar: {str(e)}",
         )
 
-    # Messaggio WhatsApp inviato dal cliente a Sandra con il riepilogo della prenotazione confermata
+    # Messaggio WhatsApp inviato dal cliente a Gabriele con il riepilogo della prenotazione confermata
     messaggio_whatsapp = (
-        f"Ciao Sandra! Ho appena confermato la mia prenotazione:\n\n"
+        f"Ciao Gabriele! Ho appena confermato la mia prenotazione:\n\n"
         f"✂️ Servizio: {nome_servizio}\n"
         f"📅 Data: {data_prenotazione.strftime('%d/%m/%Y')}\n"
         f"🕐 Orario: {req.time}\n"
